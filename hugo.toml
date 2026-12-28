@@ -1,4 +1,44 @@
 baseURL = 'https://amrxtgh.github.io/'
 locale = 'en-us'
 title = 'amrxtgh'
+enableRobotsTXT = true
+# no tags/categories in use yet; delete this line if you start tagging posts
+disableKinds = ['taxonomy', 'term']
 
+[params]
+  tagline = 'learning systems, code, life, and the strange edges between them'
+  github = 'https://github.com/amrxtgh'
+  x = 'https://x.com/amrxtgh'
+  xHandle = '@amrxtgh'
+
+# top navigation, in order
+[[menus.main]]
+  name = 'About'
+  pageRef = '/about'
+  weight = 1
+[[menus.main]]
+  name = 'Experiments'
+  pageRef = '/projects'
+  weight = 2
+[[menus.main]]
+  name = 'External'
+  pageRef = '/external'
+  weight = 3
+[[menus.main]]
+  name = 'Posts'
+  pageRef = '/posts'
+  weight = 4
+
+[markup.highlight]
+  noClasses = false # code colours come from main.css so they follow the theme
+
+# lets templates resize anything in static/assets; markdown keeps using /assets/...
+[[module.mounts]]
+  source = 'assets'
+  target = 'assets'
+[[module.mounts]]
+  source = 'static/assets'
+  target = 'assets/assets'
+[[module.mounts]]
+  source = 'static'
+  target = 'static'
