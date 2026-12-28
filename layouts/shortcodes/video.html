@@ -1,0 +1,7 @@
+{{- $poster := .Get "poster" -}}
+{{- $preload := .Get "preload" | default (cond (ne $poster nil) "none" "metadata") -}}
+{{- with $poster }}{{ with resources.Get . }}{{ $poster = (.Resize (printf "%dx webp q78" .Width)).RelPermalink }}{{ end }}{{ end -}}
+<video controls playsinline preload="{{ $preload }}" width="1280" height="720"{{ with $poster }} poster="{{ . }}"{{ end }}>
+  <source src="{{ .Get "src" }}" type="video/mp4">
+  <a href="{{ .Get "src" }}">watch the video</a>
+</video>
