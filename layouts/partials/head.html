@@ -1,0 +1,33 @@
+{{- $title := .Site.Title -}}
+{{- if not .IsHome }}{{ $title = printf "%s | %s" .Title .Site.Title }}{{ end -}}
+{{- $description := .Site.Params.tagline -}}
+{{- if not .IsHome }}{{ with partial "excerpt.html" . }}{{ $description = . }}{{ end }}{{ end -}}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $description }}">
+    <meta name="theme-color" content="#cdc8ba">
+    {{- if eq .Kind "404" }}
+    <meta name="robots" content="noindex">
+    {{- else }}
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{- end }}
+    <meta property="og:site_name" content="{{ .Site.Title }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:type" content="{{ if and .IsPage (not .Date.IsZero) }}article{{ else }}website{{ end }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:image" content="{{ .Params.image | default "/og.png" | absURL }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="{{ .Site.Params.xHandle }}">
+    {{- if and .IsPage (not .Date.IsZero) }}
+    <meta property="article:published_time" content="{{ .Date.Format "2006-01-02" }}">
+    {{- end }}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "index.xml" | absURL }}">
+    <script>{{ (resources.Get "js/theme-init.js" | minify).Content | safeJS }}</script>
+    <style>{{ (resources.Get "css/main.css" | minify).Content | safeCSS }}</style>
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}</script>
+</head>
