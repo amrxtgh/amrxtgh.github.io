@@ -1,0 +1,19 @@
+{{- /* Local png/jpg/webp images become small responsive webp files; click opens full size. */ -}}
+{{- $src := .Destination -}}
+{{- $img := false -}}
+{{- if not (urls.Parse $src).IsAbs -}}
+  {{- $img = or (.Page.Resources.Get $src) (resources.Get $src) -}}
+{{- end -}}
+{{- if and $img (in (slice "png" "jpeg" "webp") $img.MediaType.SubType) -}}
+  {{- /* lossless beats lossy for screenshots, which is what the pngs are */ -}}
+  {{- $q := cond (eq $img.MediaType.SubType "png") "webp lossless" "webp q80" -}}
+  {{- $set := slice -}}
+  {{- range slice 640 960 1440 -}}
+    {{- if lt . $img.Width -}}{{- $r := $img.Resize (printf "%dx %s" . $q) -}}{{- $set = $set | append (printf "%s %dw" $r.RelPermalink .) -}}{{- end -}}
+  {{- end -}}
+  {{- $full := $img.Resize (printf "%dx %s" $img.Width $q) -}}
+  {{- $set = $set | append (printf "%s %dw" $full.RelPermalink $img.Width) -}}
+<a class="img-link" href="{{ $full.RelPermalink }}"><img src="{{ $full.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(max-width: 700px) calc(100vw - 32px), 640px" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if .Ordinal }} loading="lazy"{{ end }} decoding="async"></a>
+{{- else -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}
