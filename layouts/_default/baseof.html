@@ -1,64 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
-    <link rel="stylesheet" href="/style.css">
-    <script>
-        (function() {
-            var saved = localStorage.getItem('theme');
-            if (saved) document.documentElement.className = saved;
-        })();
-    </script>
-</head>
+{{ partial "head.html" . }}
 <body>
-    <header>
-        <button class="theme-toggle" id="themeBtn" onclick="cycleTheme()" aria-label="Cycle theme">
-            <span id="themeIcon" style="font-size:1.8em;">&#9788;</span> <span id="themeLabel"></span>
-        </button>
-        <h1><a href="/" style="text-decoration:none;color:inherit">{{ .Site.Title }}</a></h1>
-        <p>learning systems, code, life, and the strange edges between them</p>
-        <nav>
-            <a href="/about/">[About]</a>
-            <a href="/projects/">[Experiments]</a>
-            <a href="/external/">[External]</a>
-            <a href="/posts/">[Posts]</a>
-        </nav>
+    <a class="skip-link" href="#main">skip to content</a>
+    <header class="site-header">
+        <div class="bar">
+            <a class="wordmark" href="/"{{ if .IsHome }} aria-current="page"{{ end }}>{{ .Site.Title }}</a>
+            <nav aria-label="Main">
+                {{- $here := .RelPermalink }}
+                {{- range .Site.Menus.main }}
+                <a href="{{ .URL }}"{{ if eq $here .URL }} aria-current="page"{{ else if hasPrefix $here .URL }} aria-current="true"{{ end }}>{{ .Name }}</a>
+                {{- end }}
+            </nav>
+            <button class="theme-toggle" type="button" data-theme-cycle>
+                <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1a7 7 0 0 1 0 14z" fill="currentColor"/></svg>
+                <span class="sr-only">Change theme, current:</span>
+                <span class="theme-name" data-theme-label></span>
+            </button>
+        </div>
     </header>
-    <main>
+    <main id="main">
         {{ block "main" . }}{{ end }}
     </main>
-    <footer>
-        <p>&copy; {{ now.Year }} {{ .Site.Title }}</p>
+    <footer class="site-footer">
+        <span>&copy; {{ now.Year }} {{ .Site.Title }}</span>
+        <span class="footer-links">
+            <a href="{{ .Site.Params.github }}" target="_blank" rel="me noopener">github</a>
+            <a href="{{ .Site.Params.x }}" target="_blank" rel="me noopener">x</a>
+            <a href="/index.xml">rss</a>
+        </span>
     </footer>
-    <script>
-        var themes = ['', 'theme-phosphor', 'theme-amber', 'theme-red', 'theme-blue', 'theme-whitehot'];
-        var labels = ['CRT::STANDARD', 'NVG::PHOSPHOR', 'P3::AMBER', 'THREAT::RED', 'SONAR::BLUE', 'THERMAL::WHITE'];
-
-        function getThemeIndex() {
-            var cls = document.documentElement.className;
-            var idx = themes.indexOf(cls);
-            return idx === -1 ? 0 : idx;
-        }
-
-        function cycleTheme() {
-            var idx = getThemeIndex();
-            idx = (idx + 1) % themes.length;
-            document.documentElement.className = themes[idx];
-            localStorage.setItem('theme', themes[idx]);
-            updateLabel();
-        }
-
-        function updateLabel() {
-            var idx = getThemeIndex();
-            var el = document.getElementById('themeLabel');
-            if (el) el.textContent = labels[idx];
-            var themeEl = document.getElementById('currentTheme');
-            if (themeEl) themeEl.textContent = labels[idx];
-        }
-
-        updateLabel();
-    </script>
+    <script>{{ (resources.Get "js/theme.js" | minify).Content | safeJS }}</script>
 </body>
 </html>
