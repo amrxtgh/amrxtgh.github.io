@@ -1,0 +1,6 @@
+{{- /* Set `link:` in a page's front matter to send its title straight to an outside URL. */ -}}
+{{- if .Params.link -}}
+<a href="{{ .Params.link }}" target="_blank" rel="noopener">{{ .Title }}<span class="out" aria-hidden="true">&nearr;</span></a>
+{{- else -}}
+<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+{{- end -}}
