@@ -1,0 +1,15 @@
+<ul class="entries">
+    {{- range . }}
+    <li>
+        <div class="entry-head">
+            {{ partial "title-link.html" . }}
+            {{- if not .Date.IsZero }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            {{- end }}
+        </div>
+        {{- with partial "excerpt.html" . }}
+        <p>{{ . }}</p>
+        {{- end }}
+    </li>
+    {{- end }}
+</ul>
