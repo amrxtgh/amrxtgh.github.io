@@ -1,3 +1,4 @@
 ---
-title: "Projects & Experiments"
+title: "Experiments"
+description: "Projects & Experiments"
 ---
