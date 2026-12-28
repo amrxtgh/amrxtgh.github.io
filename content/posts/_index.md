@@ -1,3 +1,4 @@
 ---
-title: "Articles and concepts"
+title: "Posts"
+description: "Articles and concepts"
 ---
