@@ -1,0 +1,7 @@
+{{- /* Plain-text summary of a page: its description if set, else the first ~150 characters of prose. */ -}}
+{{- $text := .Description -}}
+{{- if not $text -}}
+  {{- $text = .Content | replaceRE `(?s)<(video|pre|table|h[1-6])\b.*?</(video|pre|table|h[1-6])>` " " -}}
+  {{- $text = $text | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | strings.Truncate 150 -}}
+{{- end -}}
+{{- return $text -}}
