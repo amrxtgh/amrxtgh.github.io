@@ -1,12 +1,31 @@
 {{ define "main" }}
-<article>
-    <div class="post-header">
+{{- $toc := ge (len (findRE `<h2` .Content)) 3 }}
+<div class="article-grid">
+    <aside>
+        {{- if not .Date.IsZero }}
+        <dl class="meta">
+            <div><dt>date</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></dd></div>
+            {{- if ge .WordCount 30 }}
+            {{- $sec := math.Ceil (div (mul .WordCount 60.0) 220) }}
+            <div><dt>duration</dt><dd>{{ if lt $sec 60 }}{{ $sec }} seconds{{ else }}{{ .ReadingTime }} min{{ end }}</dd></div>
+            {{- end }}
+        </dl>
+        {{- end }}
+        {{- if $toc }}
+        <div class="toc">
+            <h2>contents</h2>
+            {{ .TableOfContents }}
+        </div>
+        {{- end }}
+    </aside>
+    <article>
         <h1>{{ .Title }}</h1>
-        <div class="post-date">{{ .Date.Format "Jan 2, 2006" }}</div>
-    </div>
-    <div class="post-content">
-        {{ .Content }}
-    </div>
-    <a class="back-link" href="/">&larr; Root</a>
-</article>
+        <div class="prose">
+            {{ .Content }}
+        </div>
+        {{- with .CurrentSection }}
+        <a class="back-link" href="{{ .RelPermalink }}">&larr; {{ if .IsHome }}Root{{ else }}{{ .Title }}{{ end }}</a>
+        {{- end }}
+    </article>
+</div>
 {{ end }}
